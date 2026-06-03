@@ -1,0 +1,532 @@
+/* =====================================================
+ANIMATION VARIABLES
+===================================================== */
+
+:root {
+
+    --transition-fast: 0.2s ease;
+
+    --transition-normal: 0.3s ease;
+
+    --transition-slow: 0.5s ease;
+}
+
+
+/* =====================================================
+FADE IN
+===================================================== */
+
+.fade-in {
+
+    animation: fadeIn 0.6s ease forwards;
+}
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+    }
+
+    to {
+
+        opacity: 1;
+    }
+}
+
+
+/* =====================================================
+SLIDE UP
+===================================================== */
+
+.slide-up {
+
+    animation: slideUp 0.5s ease forwards;
+}
+
+@keyframes slideUp {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================================
+SLIDE DOWN
+===================================================== */
+
+.slide-down {
+
+    animation: slideDown 0.45s ease forwards;
+}
+
+@keyframes slideDown {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(-18px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================================
+SLIDE LEFT
+===================================================== */
+
+.slide-left {
+
+    animation: slideLeft 0.5s ease forwards;
+}
+
+@keyframes slideLeft {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateX(24px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateX(0);
+    }
+}
+
+
+/* =====================================================
+SLIDE RIGHT
+===================================================== */
+
+.slide-right {
+
+    animation: slideRight 0.5s ease forwards;
+}
+
+@keyframes slideRight {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateX(-24px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateX(0);
+    }
+}
+
+
+/* =====================================================
+SCALE IN
+===================================================== */
+
+.scale-in {
+
+    animation: scaleIn 0.35s ease forwards;
+}
+
+@keyframes scaleIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(0.95);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1);
+    }
+}
+
+
+/* =====================================================
+CARD HOVER EFFECT
+===================================================== */
+
+.hover-lift {
+
+    transition:
+        transform var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+.hover-lift:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 14px 34px rgba(15, 23, 42, 0.12);
+}
+
+
+/* =====================================================
+BUTTON HOVER EFFECT
+===================================================== */
+
+.button-animate {
+
+    transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        opacity var(--transition-fast);
+}
+
+.button-animate:hover {
+
+    transform: translateY(-2px);
+
+    opacity: 0.96;
+}
+
+.button-animate:active {
+
+    transform: scale(0.98);
+}
+
+
+/* =====================================================
+ICON FLOAT
+===================================================== */
+
+.float-icon {
+
+    animation: floatIcon 3s ease-in-out infinite;
+}
+
+@keyframes floatIcon {
+
+    0% {
+
+        transform: translateY(0px);
+    }
+
+    50% {
+
+        transform: translateY(-6px);
+    }
+
+    100% {
+
+        transform: translateY(0px);
+    }
+}
+
+
+/* =====================================================
+PULSE EFFECT
+===================================================== */
+
+.pulse {
+
+    animation: pulseEffect 2s infinite;
+}
+
+@keyframes pulseEffect {
+
+    0% {
+
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+    }
+
+    70% {
+
+        box-shadow: 0 0 0 14px rgba(37, 99, 235, 0);
+    }
+
+    100% {
+
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+    }
+}
+
+
+/* =====================================================
+SPIN LOADER
+===================================================== */
+
+.spin {
+
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+
+    from {
+
+        transform: rotate(0deg);
+    }
+
+    to {
+
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =====================================================
+LOADING SHIMMER
+===================================================== */
+
+.shimmer {
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: #E5E7EB;
+}
+
+.shimmer::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -150px;
+
+    width: 150px;
+
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.5),
+        transparent
+    );
+
+    animation: shimmerMove 1.5s infinite;
+}
+
+@keyframes shimmerMove {
+
+    0% {
+
+        left: -150px;
+    }
+
+    100% {
+
+        left: 100%;
+    }
+}
+
+
+/* =====================================================
+CHART APPEAR
+===================================================== */
+
+.chart-appear {
+
+    animation: chartAppear 0.7s ease forwards;
+}
+
+@keyframes chartAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(0.98);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1);
+    }
+}
+
+
+/* =====================================================
+SIDEBAR LINK ANIMATION
+===================================================== */
+
+.sidebar-link {
+
+    transition:
+        background var(--transition-fast),
+        transform var(--transition-fast),
+        color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.sidebar-link:hover {
+
+    transform: translateX(5px);
+}
+
+
+/* =====================================================
+TABLE ROW HOVER
+===================================================== */
+
+.table tbody tr {
+
+    transition:
+        background-color var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.table tbody tr:hover {
+
+    background-color: #F8FAFC !important;
+
+    transform: scale(1.002);
+}
+
+
+/* =====================================================
+NOTIFICATION POP
+===================================================== */
+
+.notification-pop {
+
+    animation: notificationPop 0.4s ease forwards;
+}
+
+@keyframes notificationPop {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(-15px) scale(0.95);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =====================================================
+MODAL OPEN
+===================================================== */
+
+.modal-open-animation {
+
+    animation: modalOpen 0.3s ease forwards;
+}
+
+@keyframes modalOpen {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(0.92);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1);
+    }
+}
+
+
+/* =====================================================
+PROGRESS BAR ANIMATION
+===================================================== */
+
+.progress-animate {
+
+    animation: progressFill 1.2s ease forwards;
+}
+
+@keyframes progressFill {
+
+    from {
+
+        width: 0;
+    }
+
+    to {
+
+        width: 100%;
+    }
+}
+
+
+/* =====================================================
+SMOOTH PAGE TRANSITION
+===================================================== */
+
+.page-transition {
+
+    animation: pageTransition 0.45s ease;
+}
+
+@keyframes pageTransition {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(12px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================================
+DISABLE ANIMATION FOR ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+    }
+}

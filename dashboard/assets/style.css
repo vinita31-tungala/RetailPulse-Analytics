@@ -1,0 +1,674 @@
+/* =====================================================
+GLOBAL RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    background: #F3F4F6 !important;
+    font-family: Inter, "Segoe UI", sans-serif;
+    color: #111827;
+    scroll-behavior: smooth;
+}
+
+
+/* =====================================================
+ROOT
+===================================================== */
+
+#react-entry-point,
+#_dash-app-content {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+
+/* =====================================================
+APP WRAPPER
+===================================================== */
+
+#main-content {
+    transition: all 0.3s ease;
+    min-height: 100vh;
+    background: #F3F4F6;
+}
+
+
+/* =====================================================
+SIDEBAR
+===================================================== */
+
+#sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    padding: 24px 18px;
+    background: linear-gradient(180deg, #0F172A 0%, #111827 55%, #1E293B 100%);
+    overflow-y: auto;
+    z-index: 999;
+    box-shadow: 4px 0 24px rgba(0,0,0,0.15);
+}
+
+
+/* =====================================================
+SIDEBAR TITLE
+===================================================== */
+
+#sidebar h2 {
+    color: white !important;
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 30px;
+}
+
+
+/* =====================================================
+SIDEBAR LINKS
+===================================================== */
+
+.sidebar-link {
+    display: flex !important;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px !important;
+    margin-bottom: 10px;
+    border-radius: 16px !important;
+    color: #CBD5E1 !important;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.25s ease;
+    text-decoration: none !important;
+}
+
+.sidebar-link:hover {
+    background: linear-gradient(135deg, #2563EB, #3B82F6) !important;
+    color: white !important;
+    transform: translateX(4px);
+    box-shadow: 0 10px 20px rgba(37,99,235,0.25);
+}
+
+
+/* =====================================================
+ACTIVE NAV
+===================================================== */
+
+.nav-pills .nav-link.active {
+    background: linear-gradient(135deg, #2563EB, #3B82F6) !important;
+    color: white !important;
+    font-weight: 700;
+    box-shadow: 0 12px 24px rgba(37,99,235,0.28);
+}
+
+
+/* =====================================================
+TOPBAR
+===================================================== */
+
+#topbar {
+    background: white;
+    padding: 20px 28px;
+    border-bottom: 1px solid #E5E7EB;
+    position: sticky;
+    top: 0;
+    z-index: 500;
+}
+
+
+/* =====================================================
+PAGE CONTAINER
+===================================================== */
+
+.page-container {
+    padding: 28px;
+}
+
+
+/* =====================================================
+ROWS FIX
+===================================================== */
+
+.row {
+    margin-left: -10px !important;
+    margin-right: -10px !important;
+}
+
+[class*="col-"] {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+}
+
+
+/* =====================================================
+CARDS
+===================================================== */
+
+.card {
+    border: none !important;
+    border-radius: 24px !important;
+    background: white !important;
+    box-shadow: 0 4px 18px rgba(15,23,42,0.06) !important;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(15,23,42,0.10) !important;
+}
+
+.card-body {
+    padding: 24px !important;
+}
+
+
+/* =====================================================
+KPI CARD
+===================================================== */
+
+.kpi-card {
+    height: 100%;
+    min-height: 150px;
+    border-radius: 24px !important;
+}
+
+.kpi-card .card-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+
+/* =====================================================
+KPI TEXT
+===================================================== */
+
+.kpi-title {
+    color: #6B7280 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    margin-bottom: 10px !important;
+}
+
+.kpi-value {
+    color: #111827 !important;
+    font-size: clamp(24px, 2vw, 34px) !important;
+    font-weight: 800 !important;
+    line-height: 1.2;
+}
+
+
+/* =====================================================
+KPI ICON
+===================================================== */
+
+.kpi-icon {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 26px;
+}
+
+
+/* =====================================================
+CHART CARDS (FIXED FOR DYNAMIC UPDATES)
+===================================================== */
+
+.chart-card {
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-card .card-body {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* IMPORTANT FIX FOR DASH CALLBACK REDRAW ISSUES */
+.dash-graph {
+    width: 100% !important;
+    min-height: 420px !important;
+    transition: height 0.2s ease;
+}
+
+.js-plotly-plot,
+.plot-container,
+.svg-container {
+    width: 100% !important;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+
+/* =====================================================
+FILTER CONTAINER (ENHANCED FOR CALLBACKS)
+===================================================== */
+
+.filter-container {
+    background: white;
+    border-radius: 24px;
+    padding: 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+}
+
+/* ensures dropdown updates don’t break layout */
+.Select-control {
+    min-height: 52px !important;
+    border-radius: 14px !important;
+    border: 1px solid #CBD5E1 !important;
+    display: flex !important;
+    align-items: center !important;
+    box-shadow: none !important;
+    transition: border 0.2s ease;
+}
+
+.Select-control:focus-within {
+    border-color: #2563EB !important;
+}
+
+
+/* =====================================================
+BUTTONS
+===================================================== */
+
+.btn {
+    border-radius: 14px !important;
+    font-weight: 700 !important;
+    padding: 10px 18px !important;
+    transition: all 0.25s ease !important;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+
+/* =====================================================
+TABLE FIX FOR DYNAMIC UPDATES
+===================================================== */
+
+.table {
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 0 !important;
+}
+
+/* FIX: Dash DataTable responsiveness */
+.dash-table-container {
+    overflow-x: auto;
+}
+
+
+/* =====================================================
+LOADING STATE SUPPORT (IMPORTANT FOR STEP-4)
+===================================================== */
+
+._dash-loading {
+    text-align: center;
+    color: #2563EB;
+    font-weight: 600;
+}
+
+
+/* =====================================================
+RESPONSIVE
+===================================================== */
+
+@media screen and (max-width: 992px) {
+    #sidebar {
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    #main-content {
+        margin-left: 0 !important;
+    }
+
+    .page-container {
+        padding: 20px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .page-container {
+        padding: 16px;
+    }
+
+    .kpi-card .card-body {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dash-graph {
+        min-height: 340px !important;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .page-container {
+        padding: 14px;
+    }
+
+    .card {
+        border-radius: 20px !important;
+    }
+
+    .filter-container {
+        padding: 18px;
+    }
+
+    .dash-graph {
+        min-height: 300px !important;
+    }
+}
+/* =====================================================
+PREMIUM DASHBOARD EFFECTS
+===================================================== */
+
+:root {
+
+    --primary-color: #2563EB;
+    --secondary-color: #7C3AED;
+    --success-color: #10B981;
+    --danger-color: #EF4444;
+
+    --card-radius: 24px;
+}
+
+/* =====================================================
+SMOOTH SCROLL
+===================================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* =====================================================
+GLASS EFFECT
+===================================================== */
+
+.glass-card {
+
+    backdrop-filter: blur(18px);
+
+    -webkit-backdrop-filter: blur(18px);
+
+    background: rgba(255,255,255,0.75);
+
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* =====================================================
+KPI CARD UPGRADE
+===================================================== */
+
+.kpi-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 24px !important;
+
+    min-height: 190px;
+
+    background: white;
+
+    transition: all 0.3s ease;
+}
+
+.kpi-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #2563EB,
+        #7C3AED
+    );
+}
+
+.kpi-card:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 20px 35px rgba(0,0,0,0.08) !important;
+}
+
+/* =====================================================
+KPI ICON
+===================================================== */
+
+.kpi-icon {
+
+    width: 68px;
+
+    height: 68px;
+
+    border-radius: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-shadow:
+        0 12px 22px rgba(37,99,235,0.25);
+}
+
+/* =====================================================
+KPI TITLE
+===================================================== */
+
+.kpi-title {
+
+    color: #64748B;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.6px;
+}
+
+/* =====================================================
+KPI VALUE
+===================================================== */
+
+.kpi-value {
+
+    font-size: clamp(30px, 3vw, 42px);
+
+    font-weight: 800;
+
+    color: #0F172A;
+
+    margin-top: 10px;
+
+    margin-bottom: 0;
+}
+
+/* =====================================================
+EXECUTIVE HERO
+===================================================== */
+
+.executive-banner {
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563EB 0%,
+            #4F46E5 50%,
+            #7C3AED 100%
+        );
+
+    border-radius: 30px;
+
+    padding: 42px;
+
+    color: white;
+
+    overflow: hidden;
+
+    position: relative;
+}
+
+.executive-banner::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: -80px;
+
+    top: -80px;
+
+    width: 250px;
+
+    height: 250px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,0.08);
+}
+
+/* =====================================================
+CHART CARD
+===================================================== */
+
+.chart-card {
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    transition: all 0.3s ease;
+}
+
+.chart-card:hover {
+
+    transform: translateY(-4px);
+}
+
+/* =====================================================
+INSIGHT CARD
+===================================================== */
+
+.insight-card {
+
+    border-radius: 24px;
+
+    border-left: 5px solid #2563EB;
+
+    transition: all 0.3s ease;
+}
+
+.insight-card:hover {
+
+    transform: translateY(-3px);
+}
+
+/* =====================================================
+DATA TABLE
+===================================================== */
+
+.dash-table-container {
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.dash-header {
+
+    background: #F8FAFC !important;
+
+    font-weight: 700 !important;
+}
+
+/* =====================================================
+ANIMATIONS
+===================================================== */
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(12px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+.card {
+
+    animation: fadeUp 0.45s ease;
+}
+
+/* =====================================================
+CUSTOM SCROLLBAR
+===================================================== */
+
+::-webkit-scrollbar {
+
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+
+    background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: #CBD5E1;
+
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+
+    background: #94A3B8;
+}
